@@ -32,7 +32,7 @@ macro_rules! make_setters {
         $(
             $(#[$outer])*
             pub fn $name(&mut self, n: bool) -> &mut Self {
-                paste::paste! {
+                pastey::paste! {
                     self.0.[<set_ $ffi_name>](if n { 1 } else { 0 });
                 }
                 self
