@@ -405,10 +405,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "paste"
-version = "1.0.15"
+name = "pastey"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
+checksum = "2ee67f1008b1ba2321834326597b8e186293b049a023cdef258527550b9935b4"
 
 [[package]]
 name = "pin-project-lite"
@@ -1139,11 +1139,11 @@ checksum = "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650"
 
 [[package]]
 name = "winfsp"
-version = "0.13.1+winfsp-2.1"
+version = "0.13.2+winfsp-2.1"
 dependencies = [
  "bytemuck",
  "parking_lot",
- "paste",
+ "pastey",
  "static_assertions",
  "thiserror",
  "widestring",

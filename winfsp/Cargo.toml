@@ -15,7 +15,7 @@ windows = { package = "windows", version = "0.61.1", features = ["Win32_Foundati
 
 widestring = "1"
 thiserror = "2"
-paste = "1"
+pastey = "0.2"
 static_assertions = "1.1"
 bytemuck = "1.13"
 parking_lot = "0.12.4"
