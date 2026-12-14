@@ -2,7 +2,7 @@
 name = "ntptfs-winfsp-rs"
 version = "0.12.1"
 edition = "2024"
-license = "GPL-3.0"
+license = "LGPL-3.0-only"
 description = "NTFS Passthrough File System via winfsp-rs"
 keywords = ["filesystem", "winfsp", "ntfs"]
 categories = ["filesystem", "os::windows-apis",]

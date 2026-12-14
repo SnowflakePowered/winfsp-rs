@@ -165,7 +165,7 @@ wsl_stat_test.......................... OK 0.00s
 </details>
 
 ## Legal
-winfsp-rs is licensed under the terms of the GNU General Public License version 3 as published by the
+winfsp-rs is licensed under the terms of the GNU Lesser General Public License version 3 as published by the
 Free Software Foundation.
 
 ### Attribution

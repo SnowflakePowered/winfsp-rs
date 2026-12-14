@@ -2,7 +2,7 @@
 name = "memfs-winfsp-rs"
 version = "0.13.0"
 edition = "2024"
-license = "GPL-3.0"
+license = "LGPL-3.0-only"
 description = "In-memory file system via winfsp-rs (port of winfsp memfs)"
 keywords = ["filesystem", "winfsp", "memfs"]
 categories = ["filesystem", "os::windows-apis"]

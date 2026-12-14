@@ -1,8 +1,8 @@
 [package]
 name = "winfsp-sys"
-version = "0.12.1+winfsp-2.1"
+version = "0.12.2+winfsp-2.1"
 edition = "2021"
-license = "GPL-3.0"
+license = "LGPL-3.0-only"
 description = "Raw bindings to WinFSP"
 keywords = ["filesystem", "winfsp", "fuse"]
 categories = ["filesystem", "os::windows-apis", "external-ffi-bindings"]
