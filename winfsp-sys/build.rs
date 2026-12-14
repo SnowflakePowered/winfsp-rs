@@ -11,6 +11,23 @@ static HEADER: &str = r#"
 #include <winfsp/launch.h>
 "#;
 
+// MinGW-w64's <psdk_inc/intrin-impl.h> (pulled in by <windows.h>) defines
+// `_ReadWriteBarrier()` as a 0-argument function-like macro, which causes
+// Clang to reject WinFSP's `void _ReadWriteBarrier(void);` declarations in
+// <winfsp/fsctl.h>. Pre-include the Windows headers and undefine the macro
+// before including WinFSP headers (covers both bundled and `system` headers).
+static MINGW_HEADER: &str = r#"
+#define WIN32_NO_STATUS
+#include <windows.h>
+#undef WIN32_NO_STATUS
+#include <winternl.h>
+#include <ntstatus.h>
+#undef _ReadWriteBarrier
+#include <winfsp/winfsp.h>
+#include <winfsp/fsctl.h>
+#include <winfsp/launch.h>
+"#;
+
 #[cfg(not(feature = "system"))]
 fn local() -> String {
     let project_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
@@ -192,8 +209,12 @@ fn main() {
     if !Path::new(&bindings_path_str).exists() {
         let gen_h_path = out_dir.join("gen.h");
         let mut gen_h = File::create(&gen_h_path).expect("could not create file");
+        let header = match link_env {
+            LinkEnv::GnuLlvm | LinkEnv::Gnu => MINGW_HEADER,
+            LinkEnv::Msvc => HEADER,
+        };
         gen_h
-            .write_all(HEADER.as_bytes())
+            .write_all(header.as_bytes())
             .expect("could not write header file");
 
         let bindings = bindgen::Builder::default()
